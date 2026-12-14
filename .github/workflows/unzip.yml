@@ -9,11 +9,19 @@ permissions:
 jobs:
   unpack:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
       - name: Extract ZIP
-        run: unzip -o rvkino-cms.zip
+        run: |
+          ls -la
+          ZIP=$(find . -maxdepth 1 -iname "*.zip" -type f | head -n 1)
+          if [ -z "$ZIP" ]; then
+            echo "ZIP archive not found"
+            exit 1
+          fi
+          unzip -o "$ZIP"
 
       - name: Save files
         run: |
