@@ -1,4 +1,4 @@
-name: Unpack website
+name: Update RVKINO website
 
 on:
   workflow_dispatch:
@@ -9,24 +9,16 @@ permissions:
 jobs:
   unpack:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract ZIP
-        run: |
-          ls -la
-          ZIP=$(find . -maxdepth 1 -iname "*.zip" -type f | head -n 1)
-          if [ -z "$ZIP" ]; then
-            echo "ZIP archive not found"
-            exit 1
-          fi
-          unzip -o "$ZIP"
+      - name: Extract website
+        run: unzip -o rvkino-v2.zip
 
       - name: Save files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .
-          git diff --cached --quiet || git commit -m "Install RVKINO CMS"
+          git diff --cached --quiet || git commit -m "RVKINO Production 2.0"
           git push
