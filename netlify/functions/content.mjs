@@ -1,6 +1,6 @@
 import {getStore} from '@netlify/blobs';
 import {timingSafeEqual} from 'node:crypto';
-const initial={about:'RVKINO PRODUCTION',contacts:'',projects:[],team:[],founders:[],partners:[]};
+const initial={about:'RVKINO PRODUCTION — независимый кинопродакшен. Разрабатываем и производим игровые фильмы и аудиовизуальные проекты.',contacts:'',projects:[{name:'ТерапИИя',role:'Короткометражный фильм',description:'Научно-фантастический психологический триллер. Проект в постпродакшене.',image:'',link:''},{name:'Действуй',role:'Короткометражный фильм',description:'Спортивная короткометражная история.',image:'',link:'https://rvkino.ru/films/4/Goahead/'}],team:[],founders:[],partners:[]};
 export default async (req)=>{
  const store=getStore({name:'rvkino-content',consistency:'strong'});
  const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
