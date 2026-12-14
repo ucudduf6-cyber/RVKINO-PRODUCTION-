@@ -1,3 +1,9 @@
 [build]
   publish = "public"
   functions = "netlify/functions"
+
+[[redirects]]
+  from = "/office-e8ddf700b9f609f11678518f"
+  to = "/.netlify/functions/office"
+  status = 200
+  force = true
