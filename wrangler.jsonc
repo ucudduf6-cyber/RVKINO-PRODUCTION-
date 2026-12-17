@@ -7,5 +7,12 @@
     "binding": "ASSETS",
     "run_worker_first": true
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rvkino-db",
+      "database_id": "13fb47f2-5788-4db1-b6cc-85dc223b8755"
+    }
+  ],
   "keep_vars": true
 }
